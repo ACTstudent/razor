@@ -1,0 +1,20 @@
+@page "{id:int}"
+@model WebApplication1.Pages.Admin.Rankings.DeleteModel
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
+@{
+    ViewData["Title"] = "Delete Ranking Entry";
+}
+
+<h1 class="h3 text-danger mb-3">Delete Ranking Entry</h1>
+
+<div class="alert alert-warning">
+    Are you sure you want to delete <strong>@Model.RankingEntry.Name</strong>?
+</div>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+
+

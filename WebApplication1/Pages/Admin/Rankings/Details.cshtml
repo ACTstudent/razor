@@ -1,0 +1,33 @@
+@page "{id:int}"
+@model WebApplication1.Pages.Admin.Rankings.DetailsModel
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
+@{
+    ViewData["Title"] = "Ranking Details";
+}
+
+<h1 class="h3 mb-3">Ranking Details</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9">@Model.RankingEntry.Name</dd>
+    <dt class="col-sm-3">Category</dt>
+    <dd class="col-sm-9">@Model.RankingEntry.Category</dd>
+    <dt class="col-sm-3">Region</dt>
+    <dd class="col-sm-9">@Model.RankingEntry.Region</dd>
+    <dt class="col-sm-3">Mode</dt>
+    <dd class="col-sm-9">@Model.RankingEntry.Mode</dd>
+    <dt class="col-sm-3">Tier</dt>
+    <dd class="col-sm-9">@Model.RankingEntry.Tier</dd>
+    <dt class="col-sm-3">Score</dt>
+    <dd class="col-sm-9">@Model.RankingEntry.Score</dd>
+    <dt class="col-sm-3">Notes</dt>
+    <dd class="col-sm-9">@Model.RankingEntry.Notes</dd>
+    <dt class="col-sm-3">Last Updated</dt>
+    <dd class="col-sm-9">@Model.RankingEntry.LastUpdated.ToLocalTime().ToString("g")</dd>
+</dl>
+
+<a asp-page="Edit" asp-route-id="@Model.RankingEntry.Id" class="btn btn-primary">Edit</a>
+<a asp-page="Index" class="btn btn-secondary">Back</a>
+
+
+

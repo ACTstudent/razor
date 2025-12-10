@@ -1,0 +1,58 @@
+@page
+@model WebApplication1.Pages.Rankings.IndexModel
+@{
+    ViewData["Title"] = "Rankings";
+}
+
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="display-5">Server & School Rankings</h1>
+        <p class="text-muted">Live standings similar to <a href="https://mctiers.com/rankings/overall" target="_blank" rel="noreferrer">mctiers.com</a>.</p>
+    </div>
+    <div class="col-auto">
+        <form class="d-flex" method="get">
+            <input type="text" name="q" value="@Model.Query" class="form-control me-2" placeholder="Search name or region" />
+            <select name="mode" class="form-select me-2">
+                <option value="">All Modes</option>
+                @foreach (var mode in Model.Modes)
+                {
+                    <option value="@mode" selected="@(Model.Mode == mode ? "selected" : null)">@mode</option>
+                }
+            </select>
+            <button class="btn btn-primary" type="submit">Filter</button>
+        </form>
+    </div>
+</div>
+
+<div class="table-responsive shadow-sm rounded">
+    <table class="table align-middle mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Region</th>
+                <th>Mode</th>
+                <th>Tier</th>
+                <th class="text-end">Score</th>
+                <th class="text-end">Updated</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Rankings)
+        {
+            <tr>
+                <td class="fw-semibold">@item.Name</td>
+                <td>@item.Category</td>
+                <td>@item.Region</td>
+                <td>@item.Mode</td>
+                <td><span class="badge bg-secondary">@item.Tier</span></td>
+                <td class="text-end">@item.Score</td>
+                <td class="text-end">@item.LastUpdated.ToLocalTime().ToString("g")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+
+

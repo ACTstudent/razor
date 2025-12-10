@@ -1,0 +1,21 @@
+@page "{id:int}"
+@model WebApplication1.Pages.Admin.Rankings.EditModel
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
+@{
+    ViewData["Title"] = "Edit Ranking Entry";
+}
+
+<h1 class="h3 mb-3">Edit Ranking Entry</h1>
+
+<form method="post" class="row g-3">
+    <partial name="_RankingFormFields" model="Model.RankingEntry" />
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Save changes</button>
+        <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

@@ -1,0 +1,43 @@
+@model WebApplication1.Models.RankingEntry
+
+<div class="col-md-6">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="col-md-3">
+    <label asp-for="Category" class="form-label"></label>
+    <select asp-for="Category" class="form-select">
+        <option>Server</option>
+        <option>School</option>
+    </select>
+    <span asp-validation-for="Category" class="text-danger"></span>
+</div>
+<div class="col-md-3">
+    <label asp-for="Region" class="form-label"></label>
+    <input asp-for="Region" class="form-control" />
+    <span asp-validation-for="Region" class="text-danger"></span>
+</div>
+<div class="col-md-4">
+    <label asp-for="Mode" class="form-label"></label>
+    <input asp-for="Mode" class="form-control" />
+    <span asp-validation-for="Mode" class="text-danger"></span>
+</div>
+<div class="col-md-4">
+    <label asp-for="Tier" class="form-label"></label>
+    <input asp-for="Tier" class="form-control" />
+    <span asp-validation-for="Tier" class="text-danger"></span>
+</div>
+<div class="col-md-4">
+    <label asp-for="Score" class="form-label"></label>
+    <input asp-for="Score" class="form-control" />
+    <span asp-validation-for="Score" class="text-danger"></span>
+</div>
+<div class="col-12">
+    <label asp-for="Notes" class="form-label"></label>
+    <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Notes" class="text-danger"></span>
+</div>
+
+
+

@@ -1,0 +1,43 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+    <div class="container-fluid py-5">
+        <h1 class="display-4 fw-bold">RankHub</h1>
+        <p class="col-md-8 fs-5">Track servers or schools with a clean ranking board inspired by <a href="https://mctiers.com/rankings/overall" target="_blank" rel="noreferrer">mctiers.com</a>. Public users can browse, and admins can manage entries.</p>
+        <div class="d-flex gap-2">
+            <a class="btn btn-primary btn-lg" asp-page="/Rankings/Index">View Rankings</a>
+            <a class="btn btn-outline-secondary btn-lg" asp-page="/Admin/Rankings/Index">Admin Console</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Live Filters</h5>
+                <p class="card-text">Search by name, region, or game mode to surface the right leaderboard rows.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Admin CRUD</h5>
+                <p class="card-text">Create, edit, and delete entries with audit-friendly timestamps.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Identity Ready</h5>
+                <p class="card-text">Register/login backed by SQL Server at <code>LAB2-PC33\LAB3PC44</code> with a seeded admin role.</p>
+            </div>
+        </div>
+    </div>
+</div>
